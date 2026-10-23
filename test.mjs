@@ -650,6 +650,13 @@ if (await fileExists(SOCIAL_CASE.file)) {
         console.log('✓ 進度訊息有 aria-live、檔案輸入有 label（螢幕報讀器可讀）');
     }
 
+    if (!html.includes(`/^[=+\\-@\\t\\r]/.test(v) ? "'" + v`)) {
+        failed++;
+        console.error('✗ CSV 匯出缺少公式注入防護（= + - @ 開頭的文字格要前綴 \'）');
+    } else {
+        console.log('✓ CSV 匯出防公式注入');
+    }
+
     // _parse 必須釋放 pdf.js 文件：舊版只 destroy PDFium 的偽文件，pdf.js 的 document
     // 會一直留在記憶體（4.6MB／341 頁的預算書連續解析會累積）。
     const ctx = loadTool(html);

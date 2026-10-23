@@ -1753,7 +1753,8 @@
       
       let content, mime;
       if (kind === 'csv') {
-        const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        // 文字格以 = + - @ 開頭會被 Excel 當公式執行（CSV 注入），前綴 ' 當純文字；金額是 number 不受影響
+        const q = v => `"${(typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? "'" + v : String(v ?? '')).replace(/"/g, '""')}"`;
         content = '\ufeff' + [head, ...view.map(arr)].map(r => r.map(q).join(',')).join('\r\n');
         mime = 'text/csv;charset=utf-8';
       } else {
