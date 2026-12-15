@@ -1439,7 +1439,7 @@
       try {
         _setBusy(true);                         // 放在 try 內，出錯時才會走到 finally 的釋放
         if (typeof pdfjsLib === 'undefined') throw Error('pdf.js 未載入（CDN 被封鎖或離線），請重新整理後再試');
-        pdf = await pdfjsLib.getDocument({ data, cMapUrl: _CMAP_URL, cMapPacked: true }).promise;
+        pdf = await pdfjsLib.getDocument({ data, cMapUrl: _CMAP_URL, cMapPacked: true, isEvalSupported: false }).promise;
         let rows = [], pdfjsError = null;
         try {
           rows = await parseLocalDoc(_textCache.wrap(pdf), (i, n) => { if (token === _parseToken) msg.textContent = `解析中… ${i}/${n}`; });
